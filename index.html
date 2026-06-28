@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agrinova - Smart Farming Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 font-sans">
+  <header class="header">
+    <h1 class="logo" data-lang="app_title">Agrinova</h1>
+    <div class="header-controls">
+      <div class="location-display">
+        <i data-lucide="map-pin" class="icon"></i>
+        <span id="location-text" data-lang="location_loading">Loading Location...</span>
+        <div id="location-manual" class="manual-location">
+          <input type="text" id="manual-location-input" placeholder="Enter location">
+          <button id="submit-manual-location" class="action-btn small-btn">Set</button>
+        </div>
+        <button id="edit-location-btn"><i data-lucide="edit"></i></button>
+      </div>
+      <div class="language-switcher">
+        <i data-lucide="languages" class="icon"></i>
+        <select id="language-select">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="bn">বাংলা</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-container">
+    <div id="crop-mode" class="dashboard-grid">
+      <div class="dashboard-card" data-module="weather">
+        <h2 data-lang="weather_title">Weather Companion</h2>
+      </div>
+      <div class="dashboard-card" data-module="crop-pedia">
+        <h2 data-lang="crop_pedia_title">Crop Encyclopedia</h2>
+      </div>
+      <div class="dashboard-card" data-module="market-prices">
+        <h2 data-lang="market_prices_title">Market Prices</h2>
+      </div>
+      <div class="dashboard-card" data-module="govt-news">
+        <h2 data-lang="govt_news_title">Government News</h2>
+      </div>
+      <div class="dashboard-card" data-module="community">
+        <h2 data-lang="community_title">Community Discussion</h2>
+      </div>
+      <div class="dashboard-card" data-module="schemes">
+        <h2 data-lang="schemes_title">Schemes & Finance</h2>
+      </div>
+    </div>
+  </main>
+
+  <div id="module-view" class="module-container" style="display: none;">
+    <div class="module-content">
+      <button id="close-module-btn" class="close-btn"><i data-lucide="x"></i></button>
+      <div id="module-body"></div>
+    </div>
+  </div>
+  
+  <!-- Add these containers for weather API status -->
+  <div id="weather-loading" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 1000;">
+    <div class="spinner"></div>
+    <span data-lang="loading">Loading</span>
+  </div>
+  <div id="weather-error" style="display: none;" class="api-error"></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
